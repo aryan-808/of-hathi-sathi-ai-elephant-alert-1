@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from 'react';
@@ -12,10 +11,14 @@ import { AlertTriangle, Activity, Radio, Bell, TrendingUp, MapPin } from 'lucide
 export default function DashboardHome() {
   const [latestDetection, setLatestDetection] = useState<DetectionResult | null>(null);
   const [detectionHistory, setDetectionHistory] = useState<DetectionResult[]>([]);
-  const [sensors] = useState(() => generateSensors());
-  const [alerts] = useState(() => generateAlerts(5));
+  const [sensors, setSensors] = useState<any[]>([]);
+  const [alerts, setAlerts] = useState<any[]>([]);
 
   useEffect(() => {
+    // Initialize sensors and alerts
+    setSensors(generateSensors());
+    setAlerts(generateAlerts(5));
+
     // Initial detection
     const detection = generateDetection();
     setLatestDetection(detection);
@@ -33,7 +36,7 @@ export default function DashboardHome() {
 
   const activeSensors = sensors.filter(s => s.status === 'active').length;
   const activeAlerts = alerts.filter(a => a.status === 'active').length;
-  const systemHealth = ((activeSensors / sensors.length) * 100).toFixed(0);
+  const systemHealth = sensors.length > 0 ? ((activeSensors / sensors.length) * 100).toFixed(0) : '0';
 
   return (
     <div className="space-y-8">
